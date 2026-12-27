@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<MixxxControllerPreset mixxxVersion="2.4.0" schemaVersion="1">
+  <info>
+    <name>Traktor Kontrol S4 MK1</name>
+    <author>matthiasnys</author>
+    <description>The first Traktor Kontrol S4, through the S4 app. The S4 app must be open.</description>
+    <devices><product protocol="midi" name="Traktor Kontrol S4"/></devices>
+  </info>
+  <settings>
+    <group label="Displays on the S4">
+      <option variable="display" type="enum" label="Show">
+        <value label="Loop size" default="true">loop</value>
+        <value label="BPM (128 shows as 28)">bpm</value>
+        <value label="Time left (minutes, then the last 99 seconds)">left</value>
+        <description>What the two displays show. A dot at loop size means "one over": .4 is a quarter beat. A dot at time left means minutes.</description>
+      </option>
+    </group>
+  </settings>
+  <controller id="S4MK1">
+    <scriptfiles><file filename="S4-MK1.js" functionprefix="S4MK1"/></scriptfiles>
+    <controls/>
+    <outputs/>
+  </controller>
+</MixxxControllerPreset>

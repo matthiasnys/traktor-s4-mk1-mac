@@ -1,0 +1,125 @@
+{
+ "buttons": {
+  "A.cue": 5,
+  "A.deck": 8,
+  "A.down": 17,
+  "A.fx1": 74,
+  "A.fx2": 75,
+  "A.gain": 71,
+  "A.hot1": 0,
+  "A.hot2": 2,
+  "A.hot3": 4,
+  "A.hot4": 6,
+  "A.in": 10,
+  "A.load": 14,
+  "A.move": 19,
+  "A.out": 12,
+  "A.pfl": 33,
+  "A.play": 7,
+  "A.shift": 1,
+  "A.size": 18,
+  "A.smp1": 9,
+  "A.smp2": 11,
+  "A.smp3": 13,
+  "A.smp4": 15,
+  "A.sync": 3,
+  "A.up": 16,
+  "B.cue": 61,
+  "B.deck": 48,
+  "B.down": 41,
+  "B.fx1": 76,
+  "B.fx2": 77,
+  "B.gain": 94,
+  "B.hot1": 56,
+  "B.hot2": 58,
+  "B.hot3": 60,
+  "B.hot4": 62,
+  "B.in": 50,
+  "B.load": 54,
+  "B.move": 43,
+  "B.out": 52,
+  "B.pfl": 34,
+  "B.play": 63,
+  "B.shift": 57,
+  "B.size": 42,
+  "B.smp1": 49,
+  "B.smp2": 51,
+  "B.smp3": 53,
+  "B.smp4": 55,
+  "B.sync": 59,
+  "B.up": 40,
+  "C.fx1": 72,
+  "C.fx2": 73,
+  "C.gain": 70,
+  "C.pfl": 32,
+  "D.fx1": 78,
+  "D.fx2": 79,
+  "D.gain": 95,
+  "D.pfl": 35,
+  "browse": 36,
+  "browser": 28,
+  "fx1.1": 66,
+  "fx1.2": 67,
+  "fx1.3": 68,
+  "fx1.mode": 69,
+  "fx1.on": 65,
+  "fx2.1": 90,
+  "fx2.2": 91,
+  "fx2.3": 92,
+  "fx2.mode": 93,
+  "fx2.on": 89,
+  "lplay": 27,
+  "lsize": 24,
+  "master": 30,
+  "quant": 31,
+  "rec": 25,
+  "snap": 29,
+  "undo": 26
+ },
+ "turns": {
+  "A.gain": [
+   7,
+   1
+  ],
+  "A.jog": [
+   0,
+   1
+  ],
+  "A.move": [
+   3,
+   1
+  ],
+  "A.size": [
+   4,
+   1
+  ],
+  "B.gain": [
+   8,
+   1
+  ],
+  "B.jog": [
+   1,
+   1
+  ],
+  "B.move": [
+   5,
+   1
+  ],
+  "B.size": [
+   6,
+   1
+  ],
+  "C.gain": [
+   9,
+   1
+  ],
+  "D.gain": [
+   10,
+   1
+  ],
+  "browse": [
+   2,
+   1
+  ]
+ }
+}

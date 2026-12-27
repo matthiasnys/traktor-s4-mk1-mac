@@ -1,0 +1,51 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the Mixxx mapping
+        run: node mixxx/test.js && xmllint --noout mixxx/S4-MK1.midi.xml
+      - name: Test the djay mapping
+        run: |
+          mkdir -p build && python3 djay/make.py && git diff --exit-code djay && plutil -lint djay/*.djayMidiMapping
+          clang -w -ISources/CS4 -o build/djaytest djay/test.c -framework CoreFoundation && build/djaytest
+      - name: Build the app and the sound card
+        run: ./app.sh && codesign --verify --deep --strict S4.app
+      - name: Pack
+        run: mkdir "S4 for Mac" && cp -R S4.app install.sh LICENSE "docs/READ ME FIRST.txt" "S4 for Mac/" && ditto -c -k --keepParent "S4 for Mac" S4-mac.zip
+      - name: Unpack it elsewhere, install the sound card from it, and see that macOS loads it
+        run: |
+          clang -framework CoreAudio -framework CoreFoundation -o listed Driver/listed.c
+          mkdir /tmp/try && ditto -x -k S4-mac.zip /tmp/try && cd "/tmp/try/S4 for Mac" && codesign --verify --deep --strict S4.app
+          T=/Library/Audio/Plug-Ins/HAL/TraktorS4.driver
+          sudo ditto --noqtn S4.app/Contents/Resources/TraktorS4.driver $T && sudo chown -R root:wheel $T && sudo killall coreaudiod
+          sleep 5; "$GITHUB_WORKSPACE/listed"
+      - name: The app starts and stays up without an S4
+        run: |
+          "/tmp/try/S4 for Mac/S4.app/Contents/MacOS/S4" & P=$!
+          sleep 8; kill -0 $P && kill $P
+      - uses: actions/upload-artifact@v4
+        with: { name: S4-mac, path: S4-mac.zip }
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: S4-mac }
+      - name: Put the download online
+        run: |
+          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then gh release upload "$GITHUB_REF_NAME" S4-mac.zip --clobber --repo "$GITHUB_REPOSITORY"; exit; fi
+          gh release create "$GITHUB_REF_NAME" S4-mac.zip --repo "$GITHUB_REPOSITORY" --title "S4 $GITHUB_REF_NAME" --notes "The first Traktor Kontrol S4 with Mixxx or djay on an Apple chip Mac: no kernel driver, no lowered security. **Download S4-mac.zip below**, open it, and follow READ ME FIRST. The full guide is on the front page of this project. The app is not registered with Apple, so the first time you allow it in System Settings, Privacy & Security, Open Anyway. GitHub built this download from the code here; it has not been used with a real S4 yet, so please tell in an issue how it goes."
+        env:
+          GH_TOKEN: ${{ github.token }}

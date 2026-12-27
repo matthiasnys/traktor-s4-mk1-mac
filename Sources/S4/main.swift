@@ -1,0 +1,10 @@
+import CS4
+import Foundation
+import SwiftUI
+setvbuf(stdout, nil, _IOLBF, 0)
+let a = CommandLine.arguments
+if a.count > 1, a[1] == "check" { exit(Check.run(seconds: a.count > 2 ? Double(a[2]) ?? 10 : 10, sine: a.count > 3 ? Double(a[3]) : nil) ? 0 : 1) }
+if a.count > 2, a[1] == "shot" { MainActor.assumeIsolated { let m = Model(live: false); m.s.state = Int32(S4_RUNNING); m.s.users = 1; m.s.seconds = 754; m.s.clock = 44104.5; m.sent = [0.5, 0.4, 0.05, 0]; m.card = a.last != "new"; m.last = "Button 57"; if a.count > 3, a[3] != "new" { m.guide.on = true; m.guide.at = Int(a[3]) ?? 0 }; var l = [UInt8](repeating: 0, count: 192); if let s = m.guide.step { for x in s.lights { l[Int(x)] = 31 } } else { for i in 0..<192 { l[i] = i % 3 == 0 ? 31 : 12 } }; var k = [UInt16](repeating: 2048, count: 48); for i in 0..<4 { k[i] = UInt16(3900 - i * 700) }; m.deck.show([UInt8](repeating: 0, count: 96), k, [Int32](repeating: 0, count: 11), l, [:], [:]); m.deck.aim(m.guide.step?.id, animated: false); m.still = m.deck.picture(1992, 1000); if a.count > 4 { m.guide.on = false; m.tester.on = true; m.tester.good = Set(Tester.parts.prefix(70).map(\.id)); m.tester.title = "Crossfader"; m.tester.detail = "62 %, now one end"; m.deck.aim(m.tester.next.map { Tester.spot($0.id) }, near: false, animated: false); m.still = m.deck.picture(1992, 1000) }; let r = ImageRenderer(content: Panel(m: m)); r.scale = 2; if let c = r.cgImage { try? NSBitmapImageRep(cgImage: c).representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: a[2])) } }; exit(0) }
+if a.count > 2, a[1] == "portrait" { MainActor.assumeIsolated { let im = Deck3D().portrait(3840, 2160); if let t = im.tiffRepresentation, let r = NSBitmapImageRep(data: t) { try? r.representation(using: .png, properties: [:])?.write(to: URL(fileURLWithPath: a[2])) } }; exit(0) }
+if a.count == 1 { S4App.main(); exit(0) }
+print("S4 check <seconds> [Hz]   runs a real S4 and counts what goes wrong; with Hz: how clean a tone played on the sound card arrives")

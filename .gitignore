@@ -1,0 +1,7 @@
+build/
+.build/
+S4.app/
+.DS_Store
+# notes of one session, not needed to build
+proof/live.txt
+proof/layout_from_photo.py

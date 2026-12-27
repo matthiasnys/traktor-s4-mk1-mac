@@ -1,0 +1,22 @@
+TRAKTOR KONTROL S4 MK1 ON A MODERN MAC
+
+1. Drag S4 to your Applications folder and open it.
+   macOS stops it the first time. Go to System Settings > Privacy & Security,
+   scroll down, and click "Open Anyway" next to S4.
+2. Click "Install the sound card" and type your Mac password.
+3. Connect the S4 with USB and press any button on it.
+4. Open Mixxx once and close it. Click "Put it in Mixxx".
+5. In Mixxx, choose "Traktor Kontrol S4" in Settings > Sound Hardware
+   (Main = channels 1-2, Headphones = 3-4, 44100 Hz) and in
+   Settings > Controllers (mapping "Traktor Kontrol S4 MK1").
+
+With djay instead of Mixxx: open djay, click "Put it in djay", restart djay,
+and choose "Traktor Kontrol S4" as its sound device (master 1-2, headphones 3-4).
+
+After that: open S4 first, then Mixxx or djay, and keep S4 open while you play.
+
+To remove the sound card: open Terminal in this folder and run
+   ./install.sh --remove
+
+The full guide, with every control:
+https://github.com/matthiasnys/traktor-s4-mk1-mac
